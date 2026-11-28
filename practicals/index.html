@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practical work from my Media Development Lab.">
+<title>Media Development Lab | My Practicals</title>
+<style>
+  :root {
+    --bg: #f5f6fb; --card: #ffffff; --text: #171a2b; --muted: #596078;
+    --line: #e1e4f0; --accent: #4f46e5; --accent-soft: #eeedfd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f111a; --card: #181b28; --text: #eef0f8; --muted: #a3a9c0;
+      --line: #2a2f42; --accent: #a5a0ff; --accent-soft: #25243f;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+
+  .hero {
+    min-height: 75vh; min-height: 75svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 48px 20px; color: #fff;
+    background: linear-gradient(135deg, #312e81, #4f46e5 55%, #7e22ce);
+  }
+  .hero p.label { letter-spacing: .15em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
+  .hero h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1.15; margin: 16px 0; }
+  .hero p.intro { max-width: 560px; font-size: 1.1rem; opacity: .92; }
+  .button {
+    display: inline-block; margin-top: 32px; padding: 14px 30px; border-radius: 999px;
+    background: #fff; color: #312e81; font-weight: 600; text-decoration: none;
+  }
+  .button:hover { background: #eeedfd; }
+  a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 64px 20px; }
+  h2 { font-size: 1.9rem; text-align: center; }
+  #status { text-align: center; color: var(--muted); margin: 8px 0 32px; }
+  #list {
+    display: grid; gap: 20px; align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card h3 { font-size: 1.15rem; overflow-wrap: anywhere; }
+  .card ul { list-style: none; margin-top: 14px; }
+  .card li + li { margin-top: 8px; }
+  .card a {
+    display: block; padding: 10px 14px; border-radius: 10px; overflow-wrap: anywhere;
+    background: var(--accent-soft); color: var(--accent); text-decoration: none; font-weight: 500;
+  }
+  .card a:hover { text-decoration: underline; }
+
+  footer { text-align: center; padding: 28px 20px; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="label">Media Development Lab</p>
+  <h1>Welcome to My Practicals</h1>
+  <p class="intro">Thank you for visiting. This website brings together the practical work I have done in my Media Development Lab. Choose a practical to view it.</p>
+  <a class="button" href="#practicals">View My Practicals</a>
+</header>
+
+<main id="practicals">
+  <h2>My Practicals</h2>
+  <p id="status" role="status">Loading practicals…</p>
+  <div id="list"></div>
+  <noscript><p style="text-align:center">Please turn on JavaScript to see the list of practicals.</p></noscript>
+</main>
+
+<footer>Media Development Lab · Practical Work</footer>
+
+<script>
+(function () {
+  /* =====================  SETTINGS  =====================
+     On GitHub Pages (username.github.io) you can leave both empty:
+     folders and files are found automatically.
+
+     REPO: only needed with a custom domain or another host.
+           Example: 'username/repository'
+
+     PRACTICALS: to choose the names and files yourself, fill this in.
+     It then replaces automatic detection. Example:
+
+     var PRACTICALS = [
+       { title: 'Practical 1', files: [
+           { name: 'Open practical', path: 'Practical-1/index.html' }
+       ]}
+     ];
+  ======================================================== */
+  var REPO = '';
+  var PRACTICALS = [];
+
+  var SKIP_FOLDERS = ['node_modules', 'images', 'assets', 'css', 'js'];
+  var list = document.getElementById('list');
+  var status = document.getElementById('status');
+  var sorter = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+  function make(tag, text) {
+    var el = document.createElement(tag);
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function pretty(name) {
+    return name.replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+
+  function show(items) {
+    if (!items.length) {
+      status.textContent = 'No practicals have been added yet.';
+      return;
+    }
+    status.textContent = 'Select a file to open it.';
+    items.forEach(function (item) {
+      var card = make('section');
+      card.className = 'card';
+      card.appendChild(make('h3', item.title));
+      var ul = make('ul');
+      item.files.forEach(function (file) {
+        var li = make('li');
+        var a = make('a', file.name);
+        a.href = file.path.split('/').map(encodeURIComponent).join('/');
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      list.appendChild(card);
+    });
+  }
+
+  // Turns the repository's file list into one card per top-level folder.
+  function group(tree) {
+    var folders = Object.create(null);
+    tree.forEach(function (entry) {
+      if (entry.type !== 'blob') return;
+      var parts = entry.path.split('/');
+      if (parts.length < 2) return;                                   // root files
+      if (parts.some(function (p) { return /^[._]/.test(p); })) return; // hidden files
+      if (SKIP_FOLDERS.indexOf(parts[0].toLowerCase()) !== -1) return;
+      if (parts.indexOf('node_modules') !== -1) return;
+      if (/^readme(\.|$)/i.test(parts[parts.length - 1])) return;
+      (folders[parts[0]] = folders[parts[0]] || []).push(entry.path);
+    });
+
+    return Object.keys(folders).sort(sorter.compare).map(function (folder) {
+      var all = folders[folder].sort(sorter.compare);
+      // Show web pages; if a folder has none, show all of its files.
+      var pages = all.filter(function (p) { return /\.html?$/i.test(p); });
+      return {
+        title: pretty(folder),
+        files: (pages.length ? pages : all).map(function (p) {
+          return { name: p.slice(folder.length + 1), path: p };
+        })
+      };
+    });
+  }
+
+  function findRepo() {
+    if (REPO) return REPO;
+    var host = location.hostname;
+    if (!/\.github\.io$/i.test(host)) return '';
+    var owner = host.split('.')[0];
+    var first = location.pathname.split('/')[1];
+    if (!first || /\.html?$/i.test(first)) return owner + '/' + host;  // user site
+    return owner + '/' + first;                                       // project site
+  }
+
+  if (PRACTICALS.length) return show(PRACTICALS);
+
+  var repo = findRepo();
+  if (!repo) {
+    status.textContent = 'The list appears once this site is on GitHub Pages, or after practicals are added in the settings of this file.';
+    return;
+  }
+
+  fetch('https://api.github.com/repos/' + repo + '/git/trees/HEAD?recursive=1')
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      show(group(data.tree));
+      if (data.truncated) status.textContent = 'This list is incomplete because the repository is very large.';
+    })
+    .catch(function () {
+      status.textContent = 'The practicals could not be loaded right now. Please try again later.';
+    });
+})();
+</script>
+</body>
+</html>
