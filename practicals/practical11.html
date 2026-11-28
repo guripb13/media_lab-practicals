@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 11 – Image Compression Preview</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --text:#1f2430; --muted:#6b7280; --line:#cfd4de; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161c; --card:#1e2129; --text:#e8eaf0; --muted:#9aa1b0; --line:#3a3f4c; --accent:#8b86ff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); padding:24px 16px 48px; }
+  header { max-width:1100px; margin:0 auto 24px; }
+  h1 { margin:0 0 4px; font-size:1.6rem; }
+  header p { margin:0; color:var(--muted); }
+  section { max-width:1100px; margin:0 auto 32px; }
+  h2 { font-size:1.15rem; border-left:4px solid var(--accent); padding-left:10px; margin:0 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:16px; }
+  .grid.one { grid-template-columns:minmax(240px,420px); }
+  .card { margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .frame { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:var(--bg); }
+  .frame img { width:100%; height:100%; object-fit:contain; display:block; }
+  .frame.empty { border-bottom:2px dashed var(--line); }
+  .frame.empty img { display:none; }
+  .frame.empty::after { content:"Empty – add image"; color:var(--muted); font-size:.9rem; }
+  figcaption { padding:10px 12px; display:flex; flex-direction:column; gap:2px; font-size:.9rem; }
+  figcaption span { color:var(--muted); }
+  figcaption code { font-size:.75rem; color:var(--accent); word-break:break-all; }
+  .note { max-width:1100px; margin:0 auto; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Practical 11 – Image Compression Preview</h1>
+    <p>Original vs 10%, 50% and 90% compressed in different formats.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Original</h2>
+      <div class="grid one">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/original.png" alt="Original Uncompressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>Original</b><span>Uncompressed</span><code>assets/image/original.png</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>PNG</h2>
+      <div class="grid">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/png-10.png" alt="PNG · 10% 10% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>PNG · 10%</b><span>10% compressed</span><code>assets/image/png-10.png</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/png-50.png" alt="PNG · 50% 50% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>PNG · 50%</b><span>50% compressed</span><code>assets/image/png-50.png</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/png-90.png" alt="PNG · 90% 90% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>PNG · 90%</b><span>90% compressed</span><code>assets/image/png-90.png</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>JPG</h2>
+      <div class="grid">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/jpg-10.jpg" alt="JPG · 10% 10% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>JPG · 10%</b><span>10% compressed</span><code>assets/image/jpg-10.jpg</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/jpg-50.jpg" alt="JPG · 50% 50% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>JPG · 50%</b><span>50% compressed</span><code>assets/image/jpg-50.jpg</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/jpg-90.jpg" alt="JPG · 90% 90% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>JPG · 90%</b><span>90% compressed</span><code>assets/image/jpg-90.jpg</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    
+      
+    <section>
+      <h2>WebP</h2>
+      <div class="grid">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/webp-10.webp" alt="WebP · 10% 10% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>WebP · 10%</b><span>10% compressed</span><code>assets/image/webp-10.webp</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/webp-50.webp" alt="WebP · 50% 50% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>WebP · 50%</b><span>50% compressed</span><code>assets/image/webp-50.webp</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/webp-90.webp" alt="WebP · 90% 90% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>WebP · 90%</b><span>90% compressed</span><code>assets/image/webp-90.webp</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>GIF</h2>
+      <div class="grid">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/gif-10.gif" alt="GIF · 10% 10% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>GIF · 10%</b><span>10% compressed</span><code>assets/image/gif-10.gif</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/gif-50.gif" alt="GIF · 50% 50% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>GIF · 50%</b><span>50% compressed</span><code>assets/image/gif-50.gif</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/gif-90.gif" alt="GIF · 90% 90% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>GIF · 90%</b><span>90% compressed</span><code>assets/image/gif-90.gif</code></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>BMP</h2>
+      <div class="grid">
+        <figure class="card">
+          <div class="frame"><img src="assets/image/bmp-10.bmp" alt="BMP · 10% 10% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>BMP · 10%</b><span>10% compressed</span><code>assets/image/bmp-10.bmp</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/bmp-50.bmp" alt="BMP · 50% 50% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>BMP · 50%</b><span>50% compressed</span><code>assets/image/bmp-50.bmp</code></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="frame"><img src="assets/image/bmp-90.bmp" alt="BMP · 90% 90% compressed" onerror="this.parentNode.classList.add('empty')"></div>
+          <figcaption><b>BMP · 90%</b><span>90% compressed</span><code>assets/image/bmp-90.bmp</code></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  
+</body>
+</html>
