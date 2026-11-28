@@ -1,0 +1,76 @@
+[
+  {
+    "file": "taj-mahal.jpg",
+    "title": "Taj Mahal, Agra, UP, India",
+    "subject": "Frontal view of the Taj Mahal and its garden, Agra",
+    "author": "Yann Forget",
+    "attribution": "\u00a9 Yann Forget / Wikimedia Commons / CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_UP,_India.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Taj_Mahal%2C_Agra%2C_UP%2C_India.jpg",
+    "changes": "Resized and compressed for this webpage; cropped by the layout. Photo adaptations retain the stated licence.",
+    "dimensions": [
+      3696,
+      2528
+    ]
+  },
+  {
+    "file": "hawa-mahal.jpg",
+    "title": "Hawa Mahal, Jaipur, India",
+    "subject": "The pink sandstone street facade of Hawa Mahal, Jaipur",
+    "author": "Janwiki",
+    "authorNote": "Commons identifies Janwiki as assumed author based on copyright claims; Janwiki is the uploader.",
+    "license": "Public domain \u2014 released by copyright holder worldwide",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal,_Jaipur,_India.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Hawa_Mahal%2C_Jaipur%2C_India.jpg",
+    "changes": "Resized and compressed for this webpage; cropped by the layout. Photo adaptations retain the stated licence.",
+    "dimensions": [
+      2816,
+      2112
+    ]
+  },
+  {
+    "file": "qutb-minar.jpg",
+    "title": "Qutub Minar in the monsoons",
+    "subject": "Qutb Minar and surrounding ruins in Delhi, under dramatic clouds",
+    "author": "Bikashrd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Qutub_Minar_in_the_monsoons.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Qutub_Minar_in_the_monsoons.jpg",
+    "changes": "Resized and compressed for this webpage; cropped by the layout. Photo adaptations retain the stated licence.",
+    "dimensions": [
+      3872,
+      2592
+    ]
+  },
+  {
+    "file": "monument-film.mp4",
+    "title": "Hawa Mahal Rajasthan fountain",
+    "subject": "Visitors and operating fountain in the Hawa Mahal courtyard, Jaipur",
+    "author": "Kasyap",
+    "license": "CC0 1.0 Universal",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_Rajasthan_fountain.webm",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hawa_Mahal_Rajasthan_fountain.webm",
+    "changes": "Full 29.5-second original clip; resized from 1080x1920 to 720x1280, frame rate converted to 24 fps, and transcoded from VP9/Opus to H.264/AAC. Portrait framing retained. Original audio preserved; no music or audio added. Poster extracted from the film.",
+    "durationSeconds": 29.5,
+    "dimensions": [
+      720,
+      1280
+    ]
+  },
+  {
+    "file": "monument-sounds.mp3",
+    "title": "Original audio from Hawa Mahal Rajasthan fountain",
+    "subject": "Original soundtrack recorded with the Hawa Mahal courtyard fountain video",
+    "author": "Kasyap",
+    "license": "CC0 1.0 Universal",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_Rajasthan_fountain.webm",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hawa_Mahal_Rajasthan_fountain.webm",
+    "changes": "Original audio extracted and transcoded from Opus to MP3; no added soundtrack."
+  }
+]

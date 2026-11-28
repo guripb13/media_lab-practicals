@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the monuments of India through photographs, video and sound. Discover the Taj Mahal, Hawa Mahal and Qutb Minar.">
+  <meta name="theme-color" content="#172c3b">
+  <title>India in Stone — Monuments of India</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23172c3b'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='Georgia' font-size='25' fill='%23ecc39b'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#discover" class="brand" aria-label="India in Stone home"><span class="brand-monogram" aria-hidden="true">I</span><span>INDIA <i>in</i> STONE<small>A JOURNEY THROUGH HERITAGE</small></span></a>
+      <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      <nav id="main-nav" aria-label="Main navigation"><a href="#discover" aria-current="location">Discover</a><a href="#landmarks">The monuments</a><a href="#experience">Watch & listen</a></nav>
+      <a href="#landmarks" class="header-link">Explore India</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="discover" aria-labelledby="hero-title">
+      <div class="hero-photo"><img id="hero-image" src="assets/taj-mahal.jpg" alt="The Taj Mahal in Agra" width="1600" height="900" fetchpriority="high"></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner"><div class="hero-copy"><p class="eyebrow light">A country of extraordinary stories</p><h1 id="hero-title">India, written<br>in <em>stone.</em></h1><p class="hero-description">Grand domes. Intricate windows. Towers that touch the sky. Step closer to the monuments that tell India's story.</p><a class="button-light" href="#landmarks">Discover the monuments</a></div><div class="hero-bottom"><div class="hero-caption" aria-live="polite"><span id="hero-place">AGRA, UTTAR PRADESH</span><strong id="hero-monument">Taj Mahal</strong></div><div class="slideshow-controls" aria-label="Monument slideshow"><button id="previous-slide" aria-label="Previous monument photograph">Previous</button><span class="slide-count"><b id="slide-number">01</b> / 03</span><button id="next-slide" aria-label="Next monument photograph">Next</button></div></div></div>
+    </section>
+    <div class="intro-band"><div class="shell intro-band-inner"><span>LOOK CLOSER</span><p>Three remarkable places. Countless details to discover.</p><span class="band-end">ARCHITECTURE · HISTORY · CULTURE</span></div></div>
+    <section class="shell landmarks" id="landmarks" aria-labelledby="landmarks-title">
+      <div class="section-heading"><div><p class="eyebrow">The heritage collection</p><h2 id="landmarks-title">Places that stay with you.</h2></div><p>Explore the photographs.<br>Notice what makes each place its own.</p></div>
+      <div class="monument-grid">
+        <article class="monument-card"><button class="photo-button" aria-label="Enlarge the Taj Mahal photograph"><img src="assets/taj-mahal.jpg" alt="The white marble Taj Mahal in Agra" width="900" height="600" loading="lazy"><span class="photo-view">View photo +</span></button><div class="card-topline"><span>AGRA · UTTAR PRADESH</span><b aria-hidden="true">01</b></div><h3>Taj Mahal</h3><p>A white-marble mausoleum built by Shah Jahan in memory of Mumtaz Mahal. Its central dome and formal gardens create a strikingly balanced composition.</p><span class="card-tag">Marble & symmetry</span></article>
+        <article class="monument-card"><button class="photo-button" aria-label="Enlarge the Hawa Mahal photograph"><img src="assets/hawa-mahal.jpg" alt="The pink facade and many windows of Hawa Mahal in Jaipur" width="900" height="600" loading="lazy"><span class="photo-view">View photo +</span></button><div class="card-topline"><span>JAIPUR · RAJASTHAN</span><b aria-hidden="true">02</b></div><h3>Hawa Mahal</h3><p>Built in 1799, Jaipur's Palace of Winds is known for its pink facade, small windows and delicate latticework.</p><span class="card-tag">Windows & intricate detail</span></article>
+        <article class="monument-card"><button class="photo-button" aria-label="Enlarge the Qutb Minar photograph"><img src="assets/qutb-minar.jpg" alt="Qutb Minar rising above its historic complex in Delhi" width="900" height="600" loading="lazy"><span class="photo-view">View photo +</span></button><div class="card-topline"><span>MEHRAULI · DELHI</span><b aria-hidden="true">03</b></div><h3>Qutb Minar</h3><p>A 72.5-metre sandstone tower with carved bands and projecting balconies. Look up to see how its changing textures give the minaret its rhythm.</p><span class="card-tag">Height & craftsmanship</span></article>
+      </div>
+    </section>
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell"><div class="section-heading"><div><p class="eyebrow light">Beyond the photograph</p><h2 id="experience-title">A different way to be there.</h2></div><p>Watch a monument come into view.<br>Listen to a moment from its surroundings.</p></div>
+      <div class="experience-grid"><div class="video-panel"><video id="monument-video" controls playsinline preload="metadata" poster="assets/video-poster.jpg" aria-label="Video of the courtyard fountain at Hawa Mahal in Jaipur"><source src="assets/monument-film.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/monument-film.mp4">Open the video file</a>.</video><div class="video-caption"><strong id="video-title">Inside Hawa Mahal</strong><span id="video-description">Courtyard views and a flowing fountain at the Palace of Winds, Jaipur. 30 seconds · Original location sound.</span></div><p class="media-error" id="video-error" role="status" hidden>The video could not load. <a href="assets/monument-film.mp4">Open the video file</a>.</p></div>
+      <div class="audio-panel" id="audio-panel"><div class="audio-top"><span>THE SOUNDS OF A PLACE</span><span id="audio-status">Ready to play</span></div><div class="sound-bars" aria-hidden="true"><span style="--height:16%;--delay:.1s"></span><span style="--height:34%;--delay:.2s"></span><span style="--height:64%;--delay:.4s"></span><span style="--height:43%;--delay:.15s"></span><span style="--height:81%;--delay:.3s"></span><span style="--height:100%;--delay:.1s"></span><span style="--height:69%;--delay:.4s"></span><span style="--height:44%;--delay:.2s"></span><span style="--height:89%;--delay:.05s"></span><span style="--height:68%;--delay:.3s"></span><span style="--height:37%;--delay:.1s"></span><span style="--height:61%;--delay:.4s"></span><span style="--height:28%;--delay:.2s"></span><span style="--height:18%;--delay:.3s"></span></div><h3 id="audio-title">Close your eyes.<br>Take it in.</h3><p id="audio-description">Hear the original soundtrack recorded alongside the courtyard fountain at Hawa Mahal.</p><audio id="monument-audio" controls preload="metadata" aria-label="Original location sound from the Hawa Mahal courtyard"><source src="assets/monument-sounds.mp3" type="audio/mpeg">Your browser cannot play this audio. <a href="assets/monument-sounds.mp3">Open the audio file</a>.</audio><details class="audio-details"><summary>About this recording</summary><p id="recording-description">A 30-second extract of the original sound recorded by Kasyap with the Hawa Mahal courtyard video. No soundtrack has been added. This is a location recording, not a narrated guide.</p></details><p class="media-error" id="audio-error" role="status" hidden>The audio could not load. <a href="assets/monument-sounds.mp3">Open the audio file</a>.</p></div></div></div>
+    </section>
+    <footer class="shell footer"><div class="footer-top"><a href="#discover" class="footer-brand">INDIA <i>in</i> STONE</a><p>A visual journey through Indian monuments.</p><a href="#discover" class="back-top">Back to top</a></div></footer>
+  </main>
+  <dialog id="photo-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close photograph">×</button><img id="dialog-image" alt=""><div class="dialog-content"><span id="dialog-place" class="eyebrow"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p></div></dialog>
+</body>
+</html>

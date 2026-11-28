@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Image</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;   /* zoom and pan are handled by the script */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #image {
+    position: absolute;
+    display: block;
+    max-width: none;
+    visibility: hidden;
+    -webkit-user-drag: none;
+  }
+  #stage.zoomed { cursor: grab; }
+  #stage.dragging { cursor: grabbing; }
+</style>
+</head>
+<body>
+
+<div id="stage"><img id="image" alt="" draggable="false"></div>
+
+<script>
+(function () {
+  // The first file that loads is shown.
+  var SOURCES = ['images/image.webp', 'images/image.png'];
+  var MAX_ZOOM = 10;
+
+  var stage = document.getElementById('stage');
+  var img = document.getElementById('image');
+
+  var zoom = 1, x = 0, y = 0;        // current zoom and top-left position
+  var baseW = 0, baseH = 0;          // image size when fitted to the screen
+  var viewW = 0, viewH = 0;
+  var ready = false;
+
+  function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+
+  // Keep the image centred when it is smaller than the screen,
+  // and stop it from being moved past its edges when it is larger.
+  function render() {
+    var w = baseW * zoom, h = baseH * zoom;
+    x = w <= viewW ? (viewW - w) / 2 : clamp(x, viewW - w, 0);
+    y = h <= viewH ? (viewH - h) / 2 : clamp(y, viewH - h, 0);
+    // Resizing (instead of CSS scale) keeps the zoomed image sharp.
+    img.style.width = w + 'px';
+    img.style.height = h + 'px';
+    img.style.left = x + 'px';
+    img.style.top = y + 'px';
+    stage.classList.toggle('zoomed', zoom > 1);
+  }
+
+  function fit() {
+    if (!ready) return;
+    var cx = 0.5, cy = 0.5;
+    if (baseW) {                     // remember what was in the middle
+      cx = (viewW / 2 - x) / (baseW * zoom);
+      cy = (viewH / 2 - y) / (baseH * zoom);
+    }
+    viewW = stage.clientWidth;
+    viewH = stage.clientHeight;
+    var s = Math.min(viewW / img.naturalWidth, viewH / img.naturalHeight);
+    baseW = img.naturalWidth * s;
+    baseH = img.naturalHeight * s;
+    x = viewW / 2 - cx * baseW * zoom;
+    y = viewH / 2 - cy * baseH * zoom;
+    render();
+  }
+
+  // Zoom while keeping the point (px, py) in place.
+  function zoomAt(newZoom, px, py) {
+    newZoom = clamp(newZoom, 1, MAX_ZOOM);
+    var k = newZoom / zoom;
+    x = px - (px - x) * k;
+    y = py - (py - y) * k;
+    zoom = newZoom;
+    render();
+  }
+
+  function pan(dx, dy) { x += dx; y += dy; render(); }
+
+  // ----- Load WebP first, then PNG -----
+  var index = 0;
+  img.onload = function () {
+    ready = true;
+    fit();
+    img.style.visibility = 'visible';
+  };
+  img.onerror = function () {
+    index++;
+    if (index < SOURCES.length) img.src = SOURCES[index];
+  };
+  img.src = SOURCES[index];
+
+  // ----- Mouse wheel and trackpad -----
+  // Ctrl/Cmd + wheel (or trackpad pinch) zooms. Plain wheel scrolls when zoomed.
+  window.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewH : 1;
+    var dx = e.deltaX * unit, dy = e.deltaY * unit;
+    if (e.ctrlKey || e.metaKey) {
+      zoomAt(zoom * Math.exp(-clamp(dy, -50, 50) * 0.01), e.clientX, e.clientY);
+    } else {
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      pan(-dx, -dy);
+    }
+  }, { passive: false });
+
+  // ----- Touch pinch and drag, mouse drag, double click / double tap -----
+  var pointers = new Map();
+  var lastTap = { time: 0, x: 0, y: 0 };
+  var start = null, moved = false;
+
+  function pinchInfo() {
+    var p = Array.from(pointers.values());
+    return {
+      x: (p[0].x + p[1].x) / 2,
+      y: (p[0].y + p[1].y) / 2,
+      d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)
+    };
+  }
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      start = { x: e.clientX, y: e.clientY };
+      moved = false;
+      stage.classList.add('dragging');
+    } else {
+      moved = true;                  // two fingers is never a tap
+    }
+  });
+
+  stage.addEventListener('pointermove', function (e) {
+    var prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    var before = pointers.size === 2 ? pinchInfo() : null;
+    var now = { x: e.clientX, y: e.clientY };
+    pointers.set(e.pointerId, now);
+    if (Math.hypot(now.x - start.x, now.y - start.y) > 8) moved = true;
+
+    if (pointers.size === 1) {
+      pan(now.x - prev.x, now.y - prev.y);
+    } else if (before) {
+      var after = pinchInfo();
+      x += after.x - before.x;
+      y += after.y - before.y;
+      if (before.d > 0) zoomAt(zoom * after.d / before.d, after.x, after.y);
+    }
+  });
+
+  function endPointer(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (pointers.size) return;
+    stage.classList.remove('dragging');
+    if (e.type !== 'pointerup' || moved) { lastTap.time = 0; return; }
+
+    var t = Date.now();
+    if (t - lastTap.time < 300 &&
+        Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+      zoomAt(zoom > 1 ? 1 : 2.5, e.clientX, e.clientY);
+      lastTap.time = 0;
+    } else {
+      lastTap = { time: t, x: e.clientX, y: e.clientY };
+    }
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+
+  // ----- Safari trackpad pinch; also blocks Safari's own page zoom -----
+  var gestureStartZoom = 1;
+  window.addEventListener('gesturestart', function (e) {
+    e.preventDefault();
+    gestureStartZoom = zoom;
+  });
+  window.addEventListener('gesturechange', function (e) {
+    e.preventDefault();
+    if (!pointers.size) zoomAt(gestureStartZoom * e.scale, e.clientX, e.clientY);
+  });
+
+  // ----- Keyboard: + and - zoom, 0 resets, arrows scroll -----
+  window.addEventListener('keydown', function (e) {
+    var cx = viewW / 2, cy = viewH / 2;
+    if (e.key === '+' || e.key === '=') zoomAt(zoom * 1.25, cx, cy);
+    else if (e.key === '-') zoomAt(zoom / 1.25, cx, cy);
+    else if (e.key === '0') zoomAt(1, cx, cy);
+    else if (e.key === 'ArrowLeft') pan(60, 0);
+    else if (e.key === 'ArrowRight') pan(-60, 0);
+    else if (e.key === 'ArrowUp') pan(0, 60);
+    else if (e.key === 'ArrowDown') pan(0, -60);
+    else return;
+    e.preventDefault();
+  });
+
+  window.addEventListener('resize', fit);
+  stage.addEventListener('contextmenu', function (e) {
+    if (pointers.size > 1) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
