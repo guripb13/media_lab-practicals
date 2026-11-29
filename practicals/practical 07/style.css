@@ -1,0 +1,202 @@
+body {
+    text-align: center;
+    font-family: 'Mozilla Headline', sans-serif;
+    margin-top: 0;
+    
+    /* Ensures scrolling is still active even when hidden */
+    overflow-y: auto; 
+    -ms-overflow-style: none;  /* Hides scrollbar in IE and old Edge */
+    scrollbar-width: none;     /* Hides scrollbar in Firefox */
+}
+
+/* Hides scrollbar for Chrome, Safari, and newer Edge on the entire page */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+        
+.form{  transform: translateX(0);
+            margin-top:1px;
+            margin-bottom:20px;
+            color:grey;border:1px solid grey;
+            display:inline-block;padding:10px;
+            border-radius:10px;
+            animation : fade 0.6s ease-out forwards;
+            overflow: hidden;
+            transition: max-height 1.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        @keyframes fade {
+            0% { opacity: 0; max-height: 0; }
+            15% { opacity: 0.3; max-height: 100px; }
+            20% { opacity: 0.5; max-height: 100px; }
+            30% { opacity: 0.8; max-height: 300px; }
+            80% { opacity: 0.9; max-height: 400px; }
+            100% { opacity: 1; max-height: auto; }
+        }
+        .form.shrink {
+            animation: shrinkForm 0.9s ease-in forwards;
+        }
+        @keyframes shrinkForm {
+            0% { max-height: 390px; padding: 10px; }
+            20% { max-height: 345px; padding: 10px; }   
+            90% { max-height: auto; padding: 10px; }
+        }
+p{
+            color:red;
+        }
+.input-container {opacity: 0;
+            position: relative;
+            width: 320px;
+            margin: 10px auto;
+            animation : fadeIn 0.6s ease-out forwards;
+        }
+        .input-container:nth-child(1) { animation-delay: 0.1s; }
+        .input-container:nth-child(2) { animation-delay: 0.2s; }
+        .input-container:nth-child(3) { animation-delay: 0.3s; }
+        .input-container:nth-child(4) { animation-delay: 0.4s; }
+        .input-container:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+      
+        /* 2. Style the actual input box */
+.fancy-input {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border: 2px solid #b0bec5; 
+    border-radius: 12px;
+    outline: none;
+    background: #ffffff;
+    color: #2D4256; 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-sizing: border-box;
+}
+
+        /* Textarea specific sizing so the floating label works visually */
+textarea.fancy-input {top:-40%;
+            min-height:-20%;
+            resize: vertical;
+            padding-top: -90%; /* Extra padding to accommodate the floating label */
+        }
+#address{top:-40%;
+            min-height:-20%;
+            resize: vertical;
+            padding-top: -90%;}
+
+/* 3. Style the floating label */
+.input-label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #78909c;
+    font-size: 16px;
+    pointer-events: none; 
+    transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background-color: transparent;
+    padding: 0 4px;
+}
+
+.if_any {
+    color: rgb(156, 105, 105);
+    font-size: 14px;
+    margin-top: 12px;
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.1s ease;
+}
+
+/* --- GLOW EFFECT FIX: Combined focus and text typed states --- */
+.fancy-input:focus,
+.fancy-input:not(:placeholder-shown) {
+    border-color: #1c71c0; 
+    box-shadow: 0 0 12px 3px rgba(28, 113, 192, 0.45);
+} 
+
+/* --- .if_any ANIMATION FIX: Target the span inside the label --- */
+.fancy-input:focus ~ .input-label .if_any,
+.fancy-input:not(:placeholder-shown) ~ .input-label .if_any {
+    animation: if_any_animation 0.7s ease-out forwards;
+}
+
+/* --- LABEL ANIMATION FIX: Grouped selectors cleanly without nesting --- */
+.fancy-input:focus ~ .input-label,
+.fancy-input:not(:placeholder-shown) ~ .input-label {
+    top: 0;
+    font-size: 12px;
+    color: #3a6787; 
+    background-color: white;
+    opacity: 1; 
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid #d1d1d1;
+}
+
+@keyframes if_any_animation {
+    0% {
+        font-size: 14px;
+        opacity: 1;
+    }
+    30% {
+        opacity: 0;
+    }
+    100% {transform: translateX(-200px);
+
+        font-size: 0px;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+.submit {margin-top:-5px;
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #b0bec5; 
+    border-radius: 12px;
+    outline: none;
+    background: #ffffff;
+    color: #577ea3; 
+    box-sizing: border-box;
+    text-align: center;
+    text-align: left;
+    padding-left: 40%;
+    padding-right: 50%;
+    transition: background-color 0.5s ease,color 0.8s ease;;
+    
+}
+.submit:hover {
+    background-color: #1c71c0;
+    color: white;
+    border-color: #1c71c0;
+    cursor: pointer;
+}
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 2. Your main content stretches to take up all available remaining space */
+.main-content {position: relative;
+    margin-top:-50px;
+    flex: 1;
+    padding: 40px;
+    box-sizing: border-box;
+    /* Smoothly animates the form shift when the panel takes up space */
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+.submit.submitted:hover{
+    background-color: #28a745;
+}
+.main-content.to_left {
+   /* Moves the form left by the width of the panel */
+    /* Optional: Adjust padding if needed */
+    animation : slideLeft 1s forwards; /* Smooth slide animation */
+}
+@keyframes slideLeft {
+    37% { transform: translateX(0); }
+
+    100% { transform: translateX(-15vw); }
+}
